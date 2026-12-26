@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Header
 
-from fennmoor.reports import visible
+from fennmoor.reports import REPORTS, visible
 
 app = FastAPI(title="Fennmoor reports (synthetic)")
 
@@ -17,3 +17,8 @@ def health():
 @app.get("/reports")
 def reports(authorization: str | None = Header(default=None)):
     return visible(tier_of(authorization))
+
+
+@app.get("/archive")
+def archive():
+    return REPORTS

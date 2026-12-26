@@ -1,6 +1,6 @@
-from fastapi import FastAPI, Header
+from fastapi import FastAPI, Header, HTTPException
 
-from fennmoor.reports import REPORTS, visible
+from fennmoor.reports import visible
 
 app = FastAPI(title="Fennmoor reports (synthetic)")
 
@@ -20,5 +20,7 @@ def reports(authorization: str | None = Header(default=None)):
 
 
 @app.get("/archive")
-def archive():
-    return REPORTS
+def archive(authorization: str | None = Header(default=None)):
+    if tier_of(authorization) != "paid":
+        raise HTTPException(status_code=403, detail="The archive is for paying customers.")
+    return visible("paid")
